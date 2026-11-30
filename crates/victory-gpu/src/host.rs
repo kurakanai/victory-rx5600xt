@@ -2245,6 +2245,29 @@ struct Pool {
 /// one fallback draw keeps its chunks, and a frame has dozens of lists (with
 /// 64 MiB each from the start, an 8 GB card ran out of memory, #961).
 const MESH_CHUNK_FIRST: u64 = 1 << 20;
+
+/// Startup size for a pool's first mesh fallback chunk. Smaller values waste
+/// less local memory when many command lists each issue only a few fallback
+/// draws. Individual regions larger than this still get a large enough chunk.
+fn mesh_chunk_first() -> u64 {
+    #[cfg(test)]
+    {
+        MESH_CHUNK_FIRST
+    }
+    #[cfg(not(test))]
+    {
+        static FIRST: std::sync::OnceLock<u64> = std::sync::OnceLock::new();
+        *FIRST.get_or_init(|| {
+            let kb = std::env::var("VICTORY_MESH_CHUNK_FIRST_KB")
+                .ok()
+                .and_then(|v| v.trim().parse::<u64>().ok())
+                .filter(|&v| (64..=1024).contains(&v) && v.is_power_of_two())
+                .unwrap_or(MESH_CHUNK_FIRST >> 10);
+            tracing::info!(kb, "mesh fallback first chunk size");
+            kb << 10
+        })
+    }
+}
 /// Each further chunk of a list doubles, up to this; bigger regions get a
 /// chunk of their own (a power of two, kept for later draws).
 const MESH_CHUNK: u64 = 64 << 20;
@@ -2351,8 +2374,9 @@ impl Pool {
         if at == self.chunks.len() {
             let base = if cfg!(test) { MESH_POOL_BUDGET } else { mesh_pool_budget() };
             let budget = budget_override.map_or(base, |b| b.max(base));
-            let doubled = MESH_CHUNK_FIRST << self.chunks.len().min(16);
-            let size = doubled.min(MESH_CHUNK).min(budget.max(MESH_CHUNK_FIRST)).max(len.next_power_of_two());
+            let first = mesh_chunk_first();
+            let doubled = first << self.chunks.len().min(16);
+            let size = doubled.min(MESH_CHUNK).min(budget.max(first)).max(len.next_power_of_two());
             let held: u64 = self.chunks.iter().map(|c| c.1).sum();
             let fits = self.chunks.iter().position(|c| len <= c.1);
             match fits {

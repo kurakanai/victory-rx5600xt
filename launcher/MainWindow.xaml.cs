@@ -400,7 +400,7 @@ public partial class MainWindow : Window
     {
         BasicQualityHintText.Text = _settings.BasicQuality == QualityPreset.Performance
             ? "Series S profile with FidelityFX FSR 2x scaling"
-            : "Series S defaults for RX 580";
+            : "Series S defaults for RX 5600 XT";
     }
 
     private Task StartCacheScanAsync()

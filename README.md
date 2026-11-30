@@ -1,8 +1,10 @@
-# VIctory RX 580 (Old Wolf)
+# VIctory RX 5600 XT (Old Wolf)
 
 **Old GPUs still hunt.** A fork of [VIctory](https://github.com/Marvisak/VIctory)
 that runs the Xbox Series build of Grand Theft Auto VI on GPUs **without mesh
-shaders**. It is developed and tested on an AMD **RX 580 8 GB** (Polaris / GCN).
+shaders**. This fork now targets the AMD **RX 5600 XT 6 GB** (RDNA 1). Its
+runtime lineage and published measurements are from an RX 580, so the RDNA
+profile still needs validation on the target card.
 
 > **Status, 2026-11-28: experimental, not playable yet.** The game boots, loads
 > the world and draws the full city on an RX 580, at about **2 fps** in busy
@@ -29,10 +31,12 @@ game before the PC runs out of memory.
 
 - Windows 10 or 11, x64, Direct3D 12 GPU (mesh shaders **not** needed)
 - CPU with AVX2
-- 8 GB VRAM and about 20-24 GB of free RAM (page file on) for the city
-- Tested: RX 580 8 GB, 6-core Intel CPU. Other GPUs are untested here.
+- 6 GB VRAM target (RX 5600 XT profile reduces streamed texture detail); about
+  20-24 GB of free RAM (page file on) for the city
+- Measured baseline: RX 580 8 GB, 6-core Intel CPU. RX 5600 XT is the new
+  target but has not yet been measured in this checkout.
 
-## Measured on RX 580 8 GB
+## Existing baseline measurements (RX 580 8 GB)
 
 Diagnostic build, Series S profile, 720p window, FSR ultra performance, no
 frame generation.
@@ -64,9 +68,14 @@ the GPU.
   are not evicted near the VRAM limit (wrong-colour flicker).
 - **CPU work:** sharded page guards, multi-flight submit, list and allocator
   pools.
+- **RX 5600 XT profile:** uses native wave32, batches fallback mesh work,
+  enables persistent CPU work pools and fast guard/copy paths, and caps large
+  streamed textures with additional adaptive pressure relief for a 6 GB card.
+  Optional local-memory shadows keep a 1 GiB reserve; mesh scratch pools start
+  at 256 KiB and grow for larger draws to reduce per-list allocation waste.
 - **In-game switch box** (top right): fps, frame time, draws, RAM/VRAM.
   `Ctrl+Alt+1..9` toggles switches, `Ctrl+Alt+0` hides the box. All switches
-  live in `rx580\live.txt` and apply about one second after you save the file.
+  live in `rx5600xt\live.txt` and apply about one second after you save the file.
 - **Old Wolf launcher** (`launcher/`): game folder picker, shader preparation,
   Play, RAM watchdog.
 
@@ -99,7 +108,8 @@ FSR DLLs; see its parameters.
 
 ## Branches
 
-- `rx580-main-fps`: this branch, the one to use.
+- RX 5600 XT (RDNA 1): target profile on this branch.
+- `rx580-main-fps`: original baseline lineage.
 - `rx580-main`: older baseline.
 
 ## Credits

@@ -226,7 +226,7 @@
 
                             <!-- Quality Preset (Balanced / Performance) -->
                             <Grid Height="54"
-                                  ToolTip="Balanced uses the Series S profile defaults. Performance enables FidelityFX FSR 2x scaling for smoother framerates on RX 580.">
+                                  ToolTip="Balanced uses the Series S profile defaults. Performance enables FidelityFX FSR 2x scaling for smoother framerates.">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="Auto"/>
@@ -234,7 +234,7 @@
                                 <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
                                     <TextBlock Text="Quality" Style="{StaticResource BodyText}"/>
                                     <TextBlock x:Name="BasicQualityHintText"
-                                               Text="Series S defaults for RX 580"
+                                               Text="Series S defaults for RX 5600 XT"
                                                Style="{StaticResource CaptionText}"
                                                Margin="0,2,0,0"/>
                                 </StackPanel>
@@ -314,7 +314,7 @@
 
                         <StackPanel Grid.Column="0" VerticalAlignment="Center">
                             <TextBlock x:Name="BasicOneLineStatusText"
-                                       Text="Ready to launch with recommended RX 580 settings."
+                                       Text="Ready to launch with recommended RX 5600 XT settings."
                                        Style="{StaticResource SecondaryText}"
                                        FontSize="12"
                                        TextTrimming="CharacterEllipsis"/>
@@ -382,7 +382,7 @@
                                 <TextBlock Text="Old GPUs still hunt."
                                            Style="{StaticResource SecondaryText}"
                                            VerticalAlignment="Center"/>
-                                <TextBlock Text="  ·  for RX 580 and older GPUs"
+                                <TextBlock Text="  ·  for RX 5600 XT 6 GB"
                                            Style="{StaticResource CaptionText}"
                                            VerticalAlignment="Center"/>
                             </StackPanel>
@@ -586,7 +586,7 @@
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
                                     <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal">
-                                        <TextBlock Text="rx580-main-fps" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                                        <TextBlock Text="rx5600xt-rdna1" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
                                         <Border Background="#1D2228" BorderBrush="#2F3642" BorderThickness="1" CornerRadius="3" Padding="6,1" Margin="8,0,0,0">
                                             <TextBlock Text="Stable" FontSize="10" FontWeight="SemiBold" Foreground="{StaticResource TextSecondaryBrush}"/>
                                         </Border>
@@ -711,7 +711,7 @@
                                 Padding="16,4">
                             <StackPanel VerticalAlignment="Center">
                                 <Grid Height="48"
-                                      ToolTip="Emulates an Xbox Series S hardware profile (--console series-s). Lower memory footprint and native FidelityFX upscaler path; recommended on 8 GB RX 580.">
+                                      ToolTip="Emulates an Xbox Series S hardware profile (--console series-s). Lower memory footprint and native FidelityFX upscaler path; recommended for the 6 GB RX 5600 XT profile.">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="Auto"/>

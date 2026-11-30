@@ -30,7 +30,7 @@ public static class RuntimeBuilds
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "victory");
 
     /// Folder of OldWolf.exe. A release package keeps the runtime next to it:
-    /// victory\victory.exe (+ victory\D3D12\), rx580\amd_skip.txt, rx580\live.txt, fidelityfx\.
+    /// victory\victory.exe (+ victory\D3D12\), rx5600xt\ support files, fidelityfx\.
     public static string LauncherDir => AppContext.BaseDirectory;
 
     public static string PortableExe => Path.Combine(LauncherDir, "victory", "victory.exe");
@@ -47,7 +47,12 @@ public static class RuntimeBuilds
     /// A support file shipped in rx580\ next to the launcher, else the developer's boot\ copy.
     public static string? SupportFile(string packagedName, string devName)
     {
-        string packaged = Path.Combine(LauncherDir, "rx580", packagedName);
+        string packaged = Path.Combine(LauncherDir, "rx5600xt", packagedName);
+        if (!File.Exists(packaged))
+        {
+            // Read support files from older RX 580 packages too.
+            packaged = Path.Combine(LauncherDir, "rx580", packagedName);
+        }
         if (File.Exists(packaged))
         {
             return packaged;
@@ -88,17 +93,17 @@ public static class RuntimeBuilds
             BuildProfileId.Rx580Main => IsPortable
                 ? Make(
                     id,
-                    "rx580-main-fps",
+                    "rx5600xt-rdna1",
                     "Stable",
-                    "RX 580 mesh-fallback build (packaged)",
+                    "RX 5600 XT 6 GB profile (packaged runtime)",
                     PortableExe,
                     Path.Combine(LauncherDir, "victory"),
                     Path.Combine(OldWolfRoot, "cache"))
                 : Make(
                     id,
-                    "rx580-main-fps",
+                    "rx5600xt-rdna1",
                     "Stable",
-                    "RX 580 mesh-fallback build (main-fps)",
+                    "RX 5600 XT 6 GB profile (main-fps runtime)",
                     Path.Combine(devtools, "victory", "target", "main-fps", "victory.exe"),
                     Path.Combine(devtools, "victory"),
                     Path.Combine(VictoryLocalRoot, "cache")),

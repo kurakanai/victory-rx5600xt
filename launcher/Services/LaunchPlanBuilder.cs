@@ -116,12 +116,32 @@ public static class LaunchPlanBuilder
         }
         else
         {
-            // Mirrors boot\mainfps_start.ps1 (rx580-main-fps)
+            // RX 5600 XT (RDNA 1) profile. Wave32 is native on RDNA; the
+            // old RX 580 split-wave compatibility path must stay disabled.
             env["VICTORY_SHADER_LOOP_LIMIT"] = "256";
-            env["VICTORY_WAVE32_HALVES"] = "1";
+            env["VICTORY_WAVE32_HALVES"] = "0";
             env["VICTORY_MESH_POOL_MB"] = "8";
             env["VICTORY_MESH_INDIRECT_MB"] = "8";
-            env["VICTORY_TEXTURE_MIP_DROP"] = "2";
+            // Thousands of command-list pools were reserving 1 MiB even for
+            // small draws; use 256 KiB starts and grow only as needed.
+            env["VICTORY_MESH_CHUNK_FIRST_KB"] = "256";
+            env["VICTORY_TEXTURE_MIP_DROP"] = "3";
+            // Tighter streamed BC texture limits for 6 GB cards; pressure
+            // mode halves these caps again when the WDDM budget reaches 90%.
+            env["VICTORY_TEX_CAP"] = "512";
+            env["VICTORY_TEX_CAP_AUX"] = "256";
+            env["VICTORY_TEX_CAP_PRESSURE"] = "1";
+            // Keep optional local-memory shadows away from the card's last GiB.
+            env["VICTORY_VRAM_GATE"] = "1024";
+            // Reduce per-record submissions and amortize host-side sync work.
+            env["VICTORY_MESH_BATCH"] = "8";
+            env["VICTORY_EI_MERGE"] = "1";
+            env["VICTORY_WORK_POOL"] = "1";
+            env["VICTORY_SYNC_POOL"] = "1";
+            env["VICTORY_SYNC_NEEDED"] = "1";
+            env["VICTORY_LIST_VIEWS"] = "1";
+            env["VICTORY_FAST_GUARDS"] = "1";
+            env["VICTORY_COPY_FAST"] = "1";
             env["VICTORY_GI_STANDIN"] = "1";
             env["VICTORY_GI_STANDIN_SKIP"] = "1";
             env["VICTORY_SKIP_MOVIES"] = "1";
@@ -157,7 +177,7 @@ public static class LaunchPlanBuilder
 
         if (basicMode)
         {
-            // Basic mode = the tested rx580-main-fps setup; Performance only drops the FSR input size further.
+            // Basic mode uses the RX 5600 XT 6 GB profile; Performance drops FSR input further.
             env["VICTORY_AUDIO"] = "off";
             if (ffxDir is not null)
             {

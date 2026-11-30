@@ -21,7 +21,7 @@ public sealed record HardwareReport(IReadOnlyList<HardwareItem> Items)
     public CheckLevel Worst => Items.Count == 0 ? CheckLevel.Ok : Items.Max(i => i.Level);
 }
 
-/// Checks the PC against what the RX 580 build needs, without starting the game:
+/// Checks the PC against what the RX 5600 XT target profile needs, without starting the game:
 /// CPU (AVX2), RAM, the GPU the game will use (adapter 0, like D3D12CreateDevice(None)),
 /// its VRAM, mesh shader support, and a monitor plugged into the integrated GPU.
 public static class HardwareCheck
@@ -77,15 +77,15 @@ public static class HardwareCheck
             items.Add(new HardwareItem("GPU", name, CheckLevel.Ok, gpu.Name));
         }
 
-        items.Add(vram >= 7.5
-            ? new HardwareItem("VRAM", $"{vram:0} GB", CheckLevel.Ok, "8 GB is the tested size.")
-            : new HardwareItem("VRAM", $"{vram:0.#} GB", CheckLevel.Warn, "Tested with 8 GB. With less, textures and the city may not fit."));
+        items.Add(vram >= 5.5
+            ? new HardwareItem("VRAM", $"{vram:0.#} GB", CheckLevel.Ok, "6 GB target profile: large streamed textures are capped and reduced under pressure.")
+            : new HardwareItem("VRAM", $"{vram:0.#} GB", CheckLevel.Warn, "The target profile assumes 6 GB; with less, textures and the city may not fit."));
 
         int meshTier = D3D12.MeshShaderTier(gpu.Pointer);
         items.Add(meshTier switch
         {
             > 0 => new HardwareItem("Mesh", "Supported", CheckLevel.Info,
-                "Your GPU has mesh shaders. VIctory or a fork tuned for your GPU will likely run better than this RX 580 build."),
+                "Your GPU has mesh shaders. VIctory or a fork tuned for your GPU will likely run better than this mesh-fallback build."),
             0 => new HardwareItem("Mesh", "Fallback", CheckLevel.Ok,
                 "No mesh shaders: this build emulates them. This is what it is made for."),
             _ => new HardwareItem("Mesh", "Unknown", CheckLevel.Warn, "Direct3D 12 could not be started on this GPU."),

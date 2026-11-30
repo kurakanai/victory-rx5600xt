@@ -1,6 +1,6 @@
-# VI Runtime for RX 580 — Launcher (v0.1.0)
+# VI Runtime for RX 5600 XT — Launcher (v0.1.0)
 
-Native C# .NET 8 WPF Windows launcher for VIctory RX 580 builds (`rx580-av` and `rx580-main`).
+Native C# .NET 8 WPF Windows launcher for VIctory's RX 5600 XT 6 GB target profile and legacy experimental RX 580 build.
 
 ## Build & Run
 
